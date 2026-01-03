@@ -1,0 +1,25 @@
+name: Native Safari macOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - name: Enable Screen Sharing
+        run: |
+          sudo systemsetup -setremotelogin on
+          sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart \
+            -activate -configure -access -on \
+            -users runner -privs -all \
+            -restart -agent
+
+      - name: Set Password
+        run: |
+          echo "runner:password123" | sudo chpasswd
+
+      - name: Open Safari
+        run: |
+          open -a Safari
+          sleep 1800
